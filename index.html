@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>학생 개발자 | 언양고 정보동아리 포트폴리오</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- 구글 폰트 적용 (Pretendard & JetBrains Mono) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.8/dist/web/static/pretendard.css" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- 다크모드 깜빡임 방지 스크립트 -->
+    <script>
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        } else {
+            document.documentElement.classList.remove('dark');
+        }
+    </script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // 다크모드 클래스 활성화
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Pretendard', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: '#10b981', // Emerald 500
+                        brandDark: '#047857', // Emerald 700
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Pretendard', sans-serif;
+        }
+        .font-code {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* 네온 글로우 효과 */
+        .glow-hover {
+            transition: all 0.3s ease;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+            border-color: rgba(16, 185, 129, 0.5);
+            transform: translateY(-4px);
+        }
+        /* 백그라운드 블러 효과 원 */
+        .bg-blob {
+            position: absolute;
+            filter: blur(100px);
+            z-index: -1;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-700 dark:bg-[#0f172a] dark:text-slate-300 antialiased selection:bg-brand selection:text-white relative overflow-x-hidden transition-colors duration-300">
+
+    <!-- 배경 장식 효과 -->
+    <div class="bg-blob bg-brand w-[500px] h-[500px] top-[-100px] left-[-100px] opacity-20 dark:opacity-15"></div>
+    <div class="bg-blob bg-blue-500 w-[400px] h-[400px] bottom-[20%] right-[-50px] opacity-20 dark:opacity-15"></div>
+
+    <!-- 네비게이션 바 -->
+    <nav class="fixed w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-md z-50 border-b border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2 font-code">
+                    <span class="text-brand">&lt;</span>Dev.Student <span class="text-brand">/&gt;</span>
+                </a>
+                <div class="flex items-center gap-6">
+                    <div class="hidden md:flex space-x-8 font-code text-sm">
+                        <a href="#about" class="text-slate-600 dark:text-slate-400 hover:text-brand dark:hover:text-brand transition">01. About</a>
+                        <a href="#skills" class="text-slate-600 dark:text-slate-400 hover:text-brand dark:hover:text-brand transition">02. Skills</a>
+                        <a href="#projects" class="text-slate-600 dark:text-slate-400 hover:text-brand dark:hover:text-brand transition">03. Projects</a>
+                        <a href="#games" class="text-slate-600 dark:text-slate-400 hover:text-brand dark:hover:text-brand transition">04. Games</a>
+                        <a href="#contact" class="text-slate-600 dark:text-slate-400 hover:text-brand dark:hover:text-brand transition">05. Contact</a>
+                    </div>
+                    <!-- 다크모드 토글 버튼 -->
+                    <button id="theme-toggle" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors focus:outline-none">
+                        <i id="theme-toggle-dark-icon" data-lucide="moon" class="hidden w-5 h-5"></i>
+                        <i id="theme-toggle-light-icon" data-lucide="sun" class="hidden w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 메인 소개 섹션 (Hero) -->
+    <header id="about" class="pt-40 pb-24 px-4 min-h-screen flex items-center">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center gap-12 w-full">
+            <div class="flex-1 text-center md:text-left space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md text-brandDark dark:text-brand font-code text-sm mb-2 shadow-sm dark:shadow-none">
+                    <i data-lucide="terminal-square" class="w-4 h-4"></i> Hello, World!
+                </div>
+                <h1 class="text-5xl md:text-7xl font-extrabold leading-tight text-slate-900 dark:text-white tracking-tight transition-colors duration-300">
+                    안녕하세요,<br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand to-cyan-500 dark:to-cyan-400">학생 개발자</span> 입니다.
+                </h1>
+                <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto md:mx-0 leading-relaxed transition-colors duration-300">
+                    언양고등학교 1학년 정보동아리에서 활동 중인 예비 개발자입니다. 
+                    <br class="hidden md:block"/>코드로 아이디어를 구현하고, 복잡한 문제를 해결하는 것을 즐깁니다.
+                </p>
+                <div class="flex flex-wrap gap-4 justify-center md:justify-start pt-6">
+                    <a href="#projects" class="bg-brand hover:bg-brandDark text-white dark:text-slate-900 px-6 py-3 rounded-lg font-bold transition flex items-center gap-2 shadow-md">
+                        <i data-lucide="folder-git-2" class="w-5 h-5"></i> 프로젝트 보기
+                    </a>
+                    <a href="#contact" class="bg-white dark:bg-transparent hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-600 px-6 py-3 rounded-lg font-medium transition flex items-center gap-2 font-code shadow-sm dark:shadow-none">
+                        Contact_Me()
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 우측 터미널 창 느낌의 장식 (터미널은 모드 상관없이 다크하게 유지) -->
+            <div class="flex-1 w-full max-w-md hidden md:block">
+                <div class="bg-slate-950 rounded-xl border border-slate-800 shadow-2xl overflow-hidden">
+                    <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex items-center gap-2">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                        <span class="ml-2 text-xs text-slate-500 font-code">student@eonyang:~</span>
+                    </div>
+                    <div class="p-6 font-code text-sm text-slate-300 leading-relaxed">
+                        <p><span class="text-brand">➜</span> <span class="text-cyan-400">~</span> whoami</p>
+                        <p class="mt-1 mb-4 text-slate-400">"학생 개발자 - Eonyang High School Student"</p>
+                        
+                        <p><span class="text-brand">➜</span> <span class="text-cyan-400">~</span> cat skills.txt</p>
+                        <p class="mt-1 text-slate-400">['Python', 'JavaScript', 'HTML/CSS', 'VibeCoding']</p>
+                        <span class="animate-pulse text-brand font-bold mt-2 block">_</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 기술 스택 섹션 -->
+    <section id="skills" class="py-24 bg-slate-100/50 dark:bg-slate-900/50 relative border-y border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white transition-colors duration-300"><span class="text-brand font-code text-2xl">02.</span> 기술 & 관심 스택</h2>
+                <div class="h-[1px] bg-slate-200 dark:bg-slate-800 flex-1 transition-colors duration-300"></div>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+                <div class="glow-hover p-6 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col items-center gap-4 shadow-sm dark:shadow-none transition-colors duration-300">
+                    <i data-lucide="file-code-2" class="w-12 h-12 text-orange-500 dark:text-orange-400"></i>
+                    <span class="font-bold text-slate-800 dark:text-white tracking-wide">HTML / CSS</span>
+                </div>
+                <div class="glow-hover p-6 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col items-center gap-4 shadow-sm dark:shadow-none transition-colors duration-300">
+                    <i data-lucide="file-json" class="w-12 h-12 text-yellow-500 dark:text-yellow-400"></i>
+                    <span class="font-bold text-slate-800 dark:text-white tracking-wide">JavaScript</span>
+                </div>
+                <div class="glow-hover p-6 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col items-center gap-4 shadow-sm dark:shadow-none transition-colors duration-300">
+                    <i data-lucide="bot" class="w-12 h-12 text-blue-500 dark:text-blue-400"></i>
+                    <span class="font-bold text-slate-800 dark:text-white tracking-wide">Python</span>
+                </div>
+                <div class="glow-hover p-6 bg-white dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col items-center gap-4 shadow-sm dark:shadow-none transition-colors duration-300">
+                    <i data-lucide="sparkles" class="w-12 h-12 text-purple-500 dark:text-purple-400"></i>
+                    <span class="font-bold text-slate-800 dark:text-white tracking-wide">바이브코딩</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 게임 카테고리 섹션 -->
+    <section id="games" class="py-24 bg-slate-100/50 dark:bg-slate-900/50 relative border-y border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white transition-colors duration-300"><span class="text-brand font-code text-2xl">04.</span> 게임 존 (Games)</h2>
+                <div class="h-[1px] bg-slate-200 dark:bg-slate-800 flex-1 transition-colors duration-300"></div>
+            </div>
+            
+            <p class="text-center text-slate-600 dark:text-slate-400 mb-12 font-code">제가 직접 코딩하여 웹에서 플레이할 수 있도록 만든 미니 게임들입니다.</p>
+            
+            <!-- 게임 1: 테트리스 -->
+            <div class="mb-20">
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 font-code flex items-center gap-2 max-w-4xl mx-auto">
+                    <i data-lucide="gamepad-2" class="w-6 h-6 text-brand"></i> 1. JavaScript Tetris
+                </h3>
+                <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-xl flex flex-col md:flex-row transition-colors duration-300 max-w-4xl mx-auto">
+                    <!-- 게임 보드 영역 -->
+                    <div class="p-8 bg-slate-50 dark:bg-slate-900 flex justify-center items-center border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 transition-colors duration-300">
+                        <div class="relative bg-slate-200 dark:bg-slate-950 p-2 rounded-lg shadow-inner">
+                            <span class="text-brandDark dark:text-brand">#Pygame</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white transition-colors duration-300">파이썬 텍스트 방탈출 게임</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm flex-1 mb-6 leading-relaxed transition-colors duration-300">
+                            파이썬의 조건문과 반복문을 활용하여 만든 텍스트 기반의 방탈출 게임입니다. 다양한 아이템을 조합하여 단서를 찾는 로직을 알고리즘으로 구현했습니다.
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <a href="#" class="text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-2">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="text-brandDark dark:text-brand hover:opacity-80 font-code text-sm flex items-center gap-1 transition ml-auto">
+                                Run Code <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 2 -->
+                <div class="glow-hover bg-white dark:bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col group shadow-md dark:shadow-none transition-colors duration-300">
+                    <div class="h-48 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 flex items-center justify-center relative overflow-hidden transition-colors duration-300">
+                        <div class="absolute inset-0 bg-brand/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <i data-lucide="message-square-code" class="w-16 h-16 text-green-500 dark:text-green-400 transform group-hover:scale-110 transition duration-300"></i>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex gap-2 mb-4 font-code text-xs">
+                            <span class="text-brandDark dark:text-brand">#Python</span>
+                            <span class="text-brandDark dark:text-brand">#DiscordAPI</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white transition-colors duration-300">언양고 급식 알리미 봇</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm flex-1 mb-6 leading-relaxed transition-colors duration-300">
+                            매일 아침 학교 급식 메뉴를 웹 크롤링하여 디스코드 정보동아리 채널에 자동으로 알려주는 봇 서버를 개발 및 배포했습니다.
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <a href="#" class="text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-2">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="text-brandDark dark:text-brand hover:opacity-80 font-code text-sm flex items-center gap-1 transition ml-auto">
+                                Run Code <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 프로젝트 3 -->
+                <div class="glow-hover bg-white dark:bg-slate-800/80 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 flex flex-col group shadow-md dark:shadow-none transition-colors duration-300">
+                    <div class="h-48 bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 flex items-center justify-center relative overflow-hidden transition-colors duration-300">
+                        <div class="absolute inset-0 bg-brand/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <i data-lucide="layout" class="w-16 h-16 text-orange-500 dark:text-orange-400 transform group-hover:scale-110 transition duration-300"></i>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex gap-2 mb-4 font-code text-xs">
+                            <span class="text-brandDark dark:text-brand">#HTML</span>
+                            <span class="text-brandDark dark:text-brand">#Tailwind</span>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3 text-slate-900 dark:text-white transition-colors duration-300">개발자 포트폴리오 웹사이트</h3>
+                        <p class="text-slate-600 dark:text-slate-400 text-sm flex-1 mb-6 leading-relaxed transition-colors duration-300">
+                            제가 만든 프로젝트들을 보여주기 위해 최신 웹 기술인 Tailwind CSS를 활용하여 직접 디자인하고 코딩한 반응형 웹사이트입니다.
+                        </p>
+                        <div class="flex items-center gap-3">
+                            <a href="#" class="text-slate-500 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-2">
+                                <i data-lucide="github" class="w-5 h-5"></i>
+                            </a>
+                            <a href="#" class="text-brandDark dark:text-brand hover:opacity-80 font-code text-sm flex items-center gap-1 transition ml-auto">
+                                Run Code <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 테트리스 플레이그라운드 섹션 -->
+    <section id="playground" class="py-24 bg-slate-100/50 dark:bg-slate-900/50 relative border-y border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center gap-4 mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white transition-colors duration-300"><span class="text-brand font-code text-2xl">04.</span> 플레이그라운드 (Tetris)</h2>
+                <div class="h-[1px] bg-slate-200 dark:bg-slate-800 flex-1 transition-colors duration-300"></div>
+            </div>
+            
+            <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-xl flex flex-col md:flex-row transition-colors duration-300 max-w-4xl mx-auto">
+                <!-- 게임 보드 영역 -->
+                <div class="p-8 bg-slate-50 dark:bg-slate-900 flex justify-center items-center border-b md:border-b-0 md:border-r border-slate-200 dark:border-slate-700 transition-colors duration-300">
+                    <div class="relative bg-slate-200 dark:bg-slate-950 p-2 rounded-lg shadow-inner">
+                        <canvas id="tetris-board" width="240" height="480" class="bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 block"></canvas>
+                        <!-- 게임 오버 / 시작 화면 오버레이 -->
+                        <div id="tetris-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/60 rounded-lg z-10">
+                            <h3 id="tetris-message" class="text-white font-bold text-2xl mb-4 font-code text-center">TETRIS<br><span class="text-sm text-brand font-normal mt-2 block">JS & Canvas API</span></h3>
+                            <button id="tetris-start-btn" class="px-6 py-2 bg-brand hover:bg-brandDark text-white font-bold rounded shadow-lg transition-colors font-code">START GAME</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- 점수 및 조작법 영역 -->
+                <div class="p-8 flex-1 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 font-code">SCORE</h3>
+                        <p id="tetris-score" class="text-4xl font-extrabold text-brand mb-8 font-code">0</p>
+                        
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2 font-code">NEXT</h3>
+                        <div class="w-24 h-24 bg-slate-100 dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700 mb-8 flex items-center justify-center">
+                            <canvas id="tetris-next" width="80" height="80"></canvas>
+                        </div>
+
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white font-code">조작법 (PC)</h3>
+                            <ul class="text-slate-600 dark:text-slate-400 text-sm space-y-3 font-code">
+                                <li><kbd class="px-2 py-1 bg-slate-200 dark:bg-slate-700 rounded text-slate-800 dark:text-white border-b-2 border-slate-300 dark:border-slate-600">←</kbd> <kbd class="px-2 py-1 bg-slate-200 dark:bg-slate-700 rounded text-slate-800 dark:text-white border-b-2 border-slate-300 dark:border-slate-600">→</kbd> : 좌우 이동</li>
+                                <li><kbd class="px-2 py-1 bg-slate-200 dark:bg-slate-700 rounded text-slate-800 dark:text-white border-b-2 border-slate-300 dark:border-slate-600">↑</kbd> : 블록 회전</li>
+                                <li><kbd class="px-2 py-1 bg-slate-200 dark:bg-slate-700 rounded text-slate-800 dark:text-white border-b-2 border-slate-300 dark:border-slate-600">↓</kbd> : 아래로 내리기</li>
+                                <li><kbd class="px-2 py-1 bg-slate-200 dark:bg-slate-700 rounded text-slate-800 dark:text-white border-b-2 border-slate-300 dark:border-slate-600">Space</kbd> : 한 번에 훅! 내리기</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- 모바일 컨트롤 (작은 화면에서만 표시) -->
+                    <div class="md:hidden grid grid-cols-3 gap-2 mt-8">
+                        <button id="btn-left" class="p-4 bg-slate-200 dark:bg-slate-700 active:bg-slate-300 dark:active:bg-slate-600 rounded-lg text-slate-700 dark:text-white flex justify-center transition-colors"><i data-lucide="arrow-left" class="w-6 h-6"></i></button>
+                        <button id="btn-rotate" class="p-4 bg-slate-200 dark:bg-slate-700 active:bg-slate-300 dark:active:bg-slate-600 rounded-lg text-slate-700 dark:text-white flex justify-center transition-colors"><i data-lucide="rotate-cw" class="w-6 h-6"></i></button>
+                        <button id="btn-right" class="p-4 bg-slate-200 dark:bg-slate-700 active:bg-slate-300 dark:active:bg-slate-600 rounded-lg text-slate-700 dark:text-white flex justify-center transition-colors"><i data-lucide="arrow-right" class="w-6 h-6"></i></button>
+                        <div class="col-span-3 grid grid-cols-2 gap-2 mt-2">
+                            <button id="btn-down" class="p-4 bg-slate-200 dark:bg-slate-700 active:bg-slate-300 dark:active:bg-slate-600 rounded-lg text-slate-700 dark:text-white flex justify-center transition-colors"><i data-lucide="arrow-down" class="w-6 h-6"></i></button>
+                            <button id="btn-drop" class="p-4 bg-brand hover:bg-brandDark text-white rounded-lg flex justify-center font-bold transition-colors">DROP!</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div> <!-- 테트리스 영역 닫기 -->
+
+            <!-- 게임 2: 블록 블래스트 (Block Blast) -->
+            <div>
+                <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-6 font-code flex items-center gap-2 max-w-4xl mx-auto">
+                    <i data-lucide="layout-grid" class="w-6 h-6 text-purple-500"></i> 2. Block Blast (Drag & Drop)
+                </h3>
+                <div class="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 shadow-xl p-6 md:p-8 transition-colors duration-300 max-w-4xl mx-auto flex flex-col md:flex-row">
+                    <!-- 보드 영역 -->
+                    <div class="flex-1 flex justify-center items-center mb-8 md:mb-0 md:pr-8 md:border-r border-slate-200 dark:border-slate-700">
+                        <div class="relative bg-slate-200 dark:bg-slate-950 p-2 rounded-lg shadow-inner">
+                            <canvas id="bb-board" width="320" height="480" class="bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-700 block touch-none"></canvas>
+                            <!-- 게임 오버 / 시작 화면 오버레이 -->
+                            <div id="bb-overlay" class="absolute inset-0 flex flex-col items-center justify-center bg-black/60 rounded-lg z-10">
+                                <h3 id="bb-message" class="text-white font-bold text-2xl mb-4 font-code text-center">BLOCK BLAST<br><span class="text-sm text-purple-400 font-normal mt-2 block">JS & Canvas API</span></h3>
+                                <button id="bb-start-btn" class="px-6 py-2 bg-purple-500 hover:bg-purple-600 text-white font-bold rounded shadow-lg transition-colors font-code">START GAME</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 점수 및 조작법 영역 -->
+                    <div class="flex-1 flex flex-col justify-start">
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2 font-code">SCORE</h3>
+                        <p id="bb-score" class="text-4xl font-extrabold text-purple-500 mb-8 font-code">0</p>
+                        
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-bold text-slate-900 dark:text-white font-code">조작법</h3>
+                            <ul class="text-slate-600 dark:text-slate-400 text-sm space-y-3 font-code">
+                                <li>아래쪽에 나타나는 3개의 블록을 터치(또는 클릭)한 채로 위쪽 8x8 보드판에 드래그하여 배치하세요.</li>
+                                <li>가로 또는 세로 한 줄(8칸)을 모두 채우면 블록이 터지면서 점수를 얻습니다!</li>
+                                <li>제시된 블록 3개를 모두 놓을 때까지 새로운 블록이 나타나지 않습니다.</li>
+                                <li>남은 블록을 보드판 어디에도 놓을 수 없게 되면 게임이 끝납니다.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 연락처 및 푸터 섹션 -->
+    <footer id="contact" class="py-16 mt-12 border-t border-slate-200 dark:border-slate-800 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p class="text-brandDark dark:text-brand font-code mb-4">05. What's Next?</p>
+            <h2 class="text-4xl font-bold text-slate-900 dark:text-white mb-6 transition-colors duration-300">같이 코딩할까요?</h2>
+            <p class="text-slate-600 dark:text-slate-400 mb-10 max-w-lg mx-auto transition-colors duration-300">
+                새로운 기술을 배우고 프로젝트를 만드는 것을 좋아합니다. 정보동아리 활동이나 개발 관련 이야기라면 언제든지 환영입니다!
+            </p>
+            <a href="mailto:이메일주소@gmail.com" class="inline-flex items-center gap-2 border border-brand text-brandDark dark:text-brand hover:bg-brand/10 px-8 py-4 rounded-md font-code transition">
+                <i data-lucide="mail" class="w-5 h-5"></i> Say Hello
+            </a>
+            
+            <div class="mt-20 text-slate-500 dark:text-slate-500 text-sm font-code flex flex-col items-center gap-2">
+                <div class="flex gap-6 mb-4">
+                    <a href="#" class="hover:text-brand dark:hover:text-brand transition"><i data-lucide="github" class="w-6 h-6"></i></a>
+                    <a href="#" class="hover:text-brand dark:hover:text-brand transition"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                </div>
+                <p>Designed & Built by Dev.Student</p>
+                <p class="text-xs">Eonyang High School • 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lucide 아이콘 초기화 스크립트 -->
+    <script>
+        lucide.createIcons();
+
+        // 테마 토글 스크립트
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const darkIcon = document.getElementById('theme-toggle-dark-icon');
+        const lightIcon = document.getElementById('theme-toggle-light-icon');
+
+        // 초기 아이콘 설정 (현재 모드에 맞게 표시)
+        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            lightIcon.classList.remove('hidden');
+        } else {
+            darkIcon.classList.remove('hidden');
+        }
+
+        // 버튼 클릭 이벤트 처리
+        themeToggleBtn.addEventListener('click', function() {
+            // 아이콘 토글
+            darkIcon.classList.toggle('hidden');
+            lightIcon.classList.toggle('hidden');
+
+            // 테마 토글
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('color-theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('color-theme', 'dark');
+            }
+            
+            // 테트리스 보드 리렌더링 (다크/라이트 모드 배경 반영)
+            if(typeof draw === 'function') draw();
+        });
+
+        // ==========================================
+        // 테트리스 게임 로직 (Vanilla JS + Canvas API)
+        // ==========================================
+        const canvas = document.getElementById('tetris-board');
+        const ctx = canvas.getContext('2d');
+        const nextCanvas = document.getElementById('tetris-next');
+        const nextCtx = nextCanvas.getContext('2d');
+        
+        const BLOCK_SIZE = 24;
+        const ROWS = 20;
+        const COLS = 10;
+        let score = 0;
+        let animationId;
+        let isGameOver = false;
+        let isPlaying = false;
+        
+        // 블록 색상
+        const COLORS = [
+            null,
+            '#ef4444', // Red (Z)
+            '#3b82f6', // Blue (J)
+            '#f59e0b', // Amber (L)
+            '#eab308', // Yellow (O)
+            '#10b981', // Emerald (S)
+            '#8b5cf6', // Violet (T)
+            '#06b6d4'  // Cyan (I)
+        ];
+
+        // 테트로미노 모양
+        const PIECES = [
+            [],
+            [[1, 1, 0], [0, 1, 1], [0, 0, 0]], // Z
+            [[2, 0, 0], [2, 2, 2], [0, 0, 0]], // J
+            [[0, 0, 3], [3, 3, 3], [0, 0, 0]], // L
+            [[4, 4], [4, 4]],                   // O
+            [[0, 5, 5], [5, 5, 0], [0, 0, 0]], // S
+            [[0, 6, 0], [6, 6, 6], [0, 0, 0]], // T
+            [[0, 0, 0, 0], [7, 7, 7, 7], [0, 0, 0, 0], [0, 0, 0, 0]] // I
+        ];
+
+        let board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+        let piece = { matrix: [], x: 0, y: 0 };
+        let nextPiece = { matrix: [] };
+
+        let dropCounter = 0;
+        let dropInterval = 1000;
+        let lastTime = 0;
+
+        function createPiece(type) {
+            return PIECES[type];
+        }
+
+        function drawBlock(context, x, y, colorId) {
+            context.fillStyle = COLORS[colorId];
+            context.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+            context.strokeStyle = 'rgba(0,0,0,0.1)';
+            context.strokeRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+            // 약간의 3D 입체 효과
+            context.fillStyle = 'rgba(255,255,255,0.2)';
+            context.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE, BLOCK_SIZE, 4);
+            context.fillStyle = 'rgba(0,0,0,0.2)';
+            context.fillRect(x * BLOCK_SIZE, y * BLOCK_SIZE + BLOCK_SIZE - 4, BLOCK_SIZE, 4);
+        }
+
+        function draw() {
+            // 배경색 처리 (다크/라이트 모드)
+            ctx.fillStyle = document.documentElement.classList.contains('dark') ? '#0f172a' : '#f8fafc';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            // 그리드 그리기
+            ctx.strokeStyle = document.documentElement.classList.contains('dark') ? '#1e293b' : '#e2e8f0';
+            for(let r=0; r<ROWS; r++){
+                for(let c=0; c<COLS; c++){
+                    ctx.strokeRect(c*BLOCK_SIZE, r*BLOCK_SIZE, BLOCK_SIZE, BLOCK_SIZE);
+                }
+            }
+
+            drawMatrix(board, {x: 0, y: 0}, ctx);
+            if (piece.matrix) drawMatrix(piece.matrix, piece, ctx);
+            drawNextPiece();
+        }
+
+        function drawNextPiece() {
+            nextCtx.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
+            if(nextPiece.matrix.length === 0) return;
+            // 중앙 정렬 오프셋
+            const offsetX = (nextCanvas.width / BLOCK_SIZE - nextPiece.matrix[0].length) / 2;
+            const offsetY = (nextCanvas.height / BLOCK_SIZE - nextPiece.matrix.length) / 2;
+            
+            nextPiece.matrix.forEach((row, y) => {
+                row.forEach((value, x) => {
+                    if (value !== 0) {
+                        drawBlock(nextCtx, x + offsetX, y + offsetY, value);
+                    }
+                });
+            });
+        }
+
+        function drawMatrix(matrix, offset, context) {
+            matrix.forEach((row, y) => {
+                row.forEach((value, x) => {
+                    if (value !== 0) {
+                        drawBlock(context, x + offset.x, y + offset.y, value);
+                    }
+                });
+            });
+        }
+
+        function merge(board, piece) {
+            piece.matrix.forEach((row, y) => {
+                row.forEach((value, x) => {
+                    if (value !== 0) {
+                        board[y + piece.y][x + piece.x] = value;
+                    }
+                });
+            });
+        }
+
+        function collide(board, piece) {
+            const m = piece.matrix;
+            for (let y = 0; y < m.length; ++y) {
+                for (let x = 0; x < m[y].length; ++x) {
+                    if (m[y][x] !== 0 &&
+                       (board[y + piece.y] && board[y + piece.y][x + piece.x]) !== 0) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        function rotate(matrix, dir) {
+            const rotated = matrix.map((_, index) => matrix.map(row => row[index]));
+            if (dir > 0) return rotated.map(row => row.reverse());
+            return rotated.reverse();
+        }
+
+        function pieceDrop() {
+            piece.y++;
+            if (collide(board, piece)) {
+                piece.y--;
+                merge(board, piece);
+                resetPiece();
+                arenaSweep();
+                if (collide(board, piece)) {
+                    gameOver();
+                }
+            }
+            dropCounter = 0;
+        }
+
+        function pieceMove(offset) {
+            piece.x += offset;
+            if (collide(board, piece)) {
+                piece.x -= offset;
+            }
+        }
+
+        function pieceRotate(dir) {
+            const pos = piece.x;
+            let offset = 1;
+            const originalMatrix = piece.matrix;
+            piece.matrix = rotate(piece.matrix, dir);
+            
+            // Wall Kick 로직 (벽에 부딪히면 밀어주기)
+            while (collide(board, piece)) {
+                piece.x += offset;
+                offset = -(offset + (offset > 0 ? 1 : -1));
+                if (offset > piece.matrix[0].length) {
+                    piece.matrix = originalMatrix; // 불가능하면 원상복구
+                    piece.x = pos;
+                    return;
+                }
+            }
+        }
+
+        function arenaSweep() {
+            let rowCount = 0;
+            outer: for (let y = board.length - 1; y >= 0; --y) {
+                for (let x = 0; x < board[y].length; ++x) {
+                    if (board[y][x] === 0) {
+                        continue outer;
+                    }
+                }
+                const row = board.splice(y, 1)[0].fill(0);
+                board.unshift(row);
+                ++y;
+                rowCount++;
+            }
+            if (rowCount > 0) {
+                const points = [0, 100, 300, 500, 800]; // 1, 2, 3, 4 줄 클리어 점수
+                score += points[rowCount];
+                document.getElementById('tetris-score').innerText = score;
+                // 속도 증가 (점수가 높을수록 빨라짐)
+                dropInterval = Math.max(100, 1000 - (score / 10)); 
+            }
+        }
+
+        function resetPiece() {
+            if (nextPiece.matrix.length === 0) {
+                nextPiece.matrix = createPiece(Math.floor(Math.random() * 7) + 1);
+            }
+            piece.matrix = nextPiece.matrix;
+            piece.y = 0;
+            piece.x = Math.floor((COLS / 2) - (piece.matrix[0].length / 2));
+            
+            nextPiece.matrix = createPiece(Math.floor(Math.random() * 7) + 1);
+            drawNextPiece();
+        }
+
+        function update(time = 0) {
+            if (isGameOver || !isPlaying) return;
+            
+            const deltaTime = time - lastTime;
+            lastTime = time;
+
+            dropCounter += deltaTime;
+            if (dropCounter > dropInterval) {
+                pieceDrop();
+            }
+
+            draw();
+            animationId = requestAnimationFrame(update);
+        }
+
+        function gameOver() {
+            isGameOver = true;
+            isPlaying = false;
+            cancelAnimationFrame(animationId);
+            const overlay = document.getElementById('tetris-overlay');
+            const message = document.getElementById('tetris-message');
+            overlay.classList.remove('hidden');
+            message.innerHTML = `GAME OVER<br><span class="text-xl text-white font-normal mt-2 block">최종 점수: ${score}</span>`;
+            document.getElementById('tetris-start-btn').innerText = "다시 도전하기";
+        }
+
+        function startGame() {
+            if(animationId) cancelAnimationFrame(animationId); // [버그 수정] 중복 클릭 시 게임이 무한히 빨라지는 오류 방지
+            board = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+            score = 0;
+            dropInterval = 1000;
+            document.getElementById('tetris-score').innerText = score;
+            isGameOver = false;
+            isPlaying = true;
+            document.getElementById('tetris-overlay').classList.add('hidden');
+            
+            resetPiece();
+            lastTime = performance.now();
+            update();
+        }
+
+        document.getElementById('tetris-start-btn').addEventListener('click', startGame);
+
+        // 키보드 조작 이벤트
+        document.addEventListener('keydown', event => {
+            // 스크롤 방지용 키
+            const gameKeys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'];
+            
+            if (isPlaying && !isGameOver && gameKeys.includes(event.code)) {
+                // 게임 중일 때는 방향키/스페이스바로 페이지가 스크롤되는 것을 막습니다.
+                event.preventDefault();
+            }
+
+            if (!isPlaying || isGameOver) {
+                // 게임 중이 아닐 때 스페이스바로 시작
+                if(event.code === 'Space' && !document.getElementById('tetris-overlay').classList.contains('hidden')) {
+                    event.preventDefault();
+                    startGame();
+                }
+                return;
+            }
+
+            switch (event.code) {
+                case 'ArrowLeft':
+                    pieceMove(-1);
+                    break;
+                case 'ArrowRight':
+                    pieceMove(1);
+                    break;
+                case 'ArrowDown':
+                    pieceDrop();
+                    break;
+                case 'ArrowUp':
+                    pieceRotate(1);
+                    break;
+                case 'Space':
+                    while(!collide(board, piece)) {
+                        piece.y++;
+                    }
+                    piece.y--;
+                    merge(board, piece);
+                    resetPiece();
+                    arenaSweep();
+                    if(collide(board, piece)) gameOver();
+                    dropCounter = 0;
+                    break;
+            }
+            draw();
+        });
+
+        // 모바일 버튼 조작 이벤트 (터치 & 클릭)
+        const addControl = (id, action) => {
+            const element = document.getElementById(id);
+            if(element) {
+                // 터치 기기용
+                element.addEventListener('touchstart', (e) => { 
+                    e.preventDefault(); // 더블탭 확대 등 방지
+                    if(isPlaying) { action(); draw(); }
+                });
+                // 마우스 클릭용
+                element.addEventListener('click', (e) => { 
+                    e.preventDefault(); 
+                    if(isPlaying) { action(); draw(); }
+                });
+            }
+        }
+
+        addControl('btn-left', () => pieceMove(-1));
+        addControl('btn-right', () => pieceMove(1));
+        addControl('btn-down', () => pieceDrop());
+        addControl('btn-rotate', () => pieceRotate(1));
+        addControl('btn-drop', () => { 
+            while(!collide(board, piece)) { piece.y++; }
+            piece.y--;
+            merge(board, piece);
+            resetPiece();
+            arenaSweep();
+            if(collide(board, piece)) gameOver();
+            dropCounter = 0;
+        });
+
+        // 초기 화면 한번 그려두기
+        draw();
+
+        // ==========================================
+        // 블록 블래스트 로직 (Vanilla JS + Canvas API)
+        // ==========================================
+        const bbCanvas = document.getElementById('bb-board');
+        const bbCtx = bbCanvas.getContext('2d');
+        
+        const BB_ROWS = 8;
+        const BB_COLS = 8;
+        const BB_CELL = 40; // 8 * 40 = 320 (보드 가로너비)
+        const BB_TRAY_Y = 340; // 블록 3개가 나오는 아래쪽 영역 시작 Y좌표
+        
+        let bbBoard = Array.from({ length: BB_ROWS }, () => Array(BB_COLS).fill(0));
+        let bbScore = 0;
+        let bbTray = []; // 현재 나와있는 블록 3개
+        let isBbGameOver = false;
+        let bbDraggingIdx = -1;
+
+        // 블록 색상 세트
+        const BB_COLORS = ['#ef4444', '#3b82f6', '#f59e0b', '#10b981', '#8b5cf6', '#06b6d4', '#f472b6'];
+        
+        // 등장하는 블록 모양들
+        const BB_SHAPES = [
+            [[1]], // 1x1
+            [[1,1],[1,1]], // 2x2
+            [[1,1,1],[1,1,1],[1,1,1]], // 3x3
+            [[1,1,1,1]], // 4x1 (가로)
+            [[1],[1],[1],[1]], // 1x4 (세로)
+            [[1,1,1]], // 3x1
+            [[1],[1],[1]], // 1x3
+            [[1,1]], // 2x1
+            [[1],[1]], // 1x2
+            [[1,0],[1,1]], [[1,1],[1,0]], [[1,1],[0,1]], [[0,1],[1,1]], // 작은 ㄱ자 모양들
+            [[1,0,0],[1,0,0],[1,1,1]], [[0,0,1],[0,0,1],[1,1,1]], // 큰 ㄱ자 모양들
+            [[1,1,1],[1,0,0],[1,0,0]], [[1,1,1],[0,0,1],[0,0,1]]
+        ];
+
+        function initBB() {
+            bbBoard = Array.from({ length: BB_ROWS }, () => Array(BB_COLS).fill(0));
+            bbScore = 0;
+            isBbGameOver = false;
+            document.getElementById('bb-score').innerText = bbScore;
+            document.getElementById('bb-overlay').classList.add('hidden');
+            fillTray();
+        }
+
+        function fillTray() {
+            bbTray = [];
+            const spacing = bbCanvas.width / 3;
+            for(let i=0; i<3; i++) {
+                let shape = BB_SHAPES[Math.floor(Math.random() * BB_SHAPES.length)];
+                let color = BB_COLORS[Math.floor(Math.random() * BB_COLORS.length)];
+                
+                // 아래쪽 대기열에 보여질 작은 사이즈 (16px)
+                let trayCell = 16; 
+                let pWidth = shape[0].length * trayCell;
+                let pHeight = shape.length * trayCell;
+                
+                bbTray.push({
+                    shape: shape,
+                    color: color,
+                    x: (i * spacing) + (spacing / 2) - (pWidth / 2),
+                    y: BB_TRAY_Y + 40 - (pHeight / 2),
+                    origX: (i * spacing) + (spacing / 2) - (pWidth / 2),
+                    origY: BB_TRAY_Y + 40 - (pHeight / 2),
+                    isDragging: false,
+                    used: false
+                });
+            }
+            drawBB();
+            checkBBLose();
+        }
+
+        function drawBB() {
+            // 배경 채우기
+            bbCtx.fillStyle = document.documentElement.classList.contains('dark') ? '#0f172a' : '#f8fafc';
+            bbCtx.fillRect(0, 0, bbCanvas.width, bbCanvas.height);
+
+            // 8x8 보드판 그리기
+            for(let r=0; r<BB_ROWS; r++) {
+                for(let c=0; c<BB_COLS; c++) {
+                    bbCtx.fillStyle = document.documentElement.classList.contains('dark') ? '#1e293b' : '#e2e8f0';
+                    bbCtx.fillRect(c*BB_CELL, r*BB_CELL, BB_CELL - 1, BB_CELL - 1);
+                    
+                    // 놓여진 블록 그리기
+                    if(bbBoard[r][c]) {
+                        bbCtx.fillStyle = bbBoard[r][c];
+                        bbCtx.fillRect(c*BB_CELL, r*BB_CELL, BB_CELL - 1, BB_CELL - 1);
+                    }
+                }
+            }
+
+            // 보드판과 대기열 경계선
+            bbCtx.strokeStyle = document.documentElement.classList.contains('dark') ? '#334155' : '#cbd5e1';
+            bbCtx.beginPath();
+            bbCtx.moveTo(0, BB_TRAY_Y - 10);
+            bbCtx.lineTo(bbCanvas.width, BB_TRAY_Y - 10);
+            bbCtx.stroke();
+
+            // 대기열 블록들 그리기
+            bbTray.forEach(p => {
+                if(p.used) return; // 이미 보드판에 올린 블록은 그리지 않음
+                // 드래그 중일 때는 40px(실제사이즈), 대기열에 있을 때는 16px(작은사이즈)
+                let cellSize = p.isDragging ? BB_CELL : 16; 
+                bbCtx.fillStyle = p.color;
+                
+                p.shape.forEach((row, r) => {
+                    row.forEach((val, c) => {
+                        if(val) {
+                            bbCtx.fillRect(p.x + c*cellSize, p.y + r*cellSize, cellSize - 1, cellSize - 1);
+                            // 입체감 표현
+                            if(p.isDragging) {
+                                bbCtx.fillStyle = 'rgba(255,255,255,0.2)';
+                                bbCtx.fillRect(p.x + c*cellSize, p.y + r*cellSize, cellSize, 4);
+                                bbCtx.fillStyle = p.color;
+                            }
+                        }
+                    })
+                })
+            });
+        }
+
+        // 터치/마우스 위치를 Canvas 안의 좌표로 변환
+        function getMousePosBB(e) {
+            let rect = bbCanvas.getBoundingClientRect();
+            let clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            let clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: (clientX - rect.left) * (bbCanvas.width / rect.width),
+                y: (clientY - rect.top) * (bbCanvas.height / rect.height)
+            };
+        }
+
+        // 블록 집어들기 (드래그 시작)
+        function handleBBDown(e) {
+            if(isBbGameOver || document.getElementById('bb-overlay').classList.contains('hidden') === false) return;
+            let pos = getMousePosBB(e);
+            
+            // 클릭한 좌표가 대기열 블록 위에 있는지 검사
+            for(let i = bbTray.length - 1; i >= 0; i--) {
+                let p = bbTray[i];
+                if(p.used) continue;
+                let pWidth = p.shape[0].length * 16;
+                let pHeight = p.shape.length * 16;
+                
+                // 패딩을 주어 모바일에서도 쉽게 잡히도록 설정 (+- 15px)
+                if(pos.x >= p.x - 15 && pos.x <= p.x + pWidth + 15 && pos.y >= p.y - 15 && pos.y <= p.y + pHeight + 15) {
+                    bbDraggingIdx = i;
+                    p.isDragging = true;
+                    // 블록의 중앙을 마우스(손가락) 위치에 맞춤
+                    p.x = pos.x - (p.shape[0].length * BB_CELL) / 2;
+                    p.y = pos.y - (p.shape.length * BB_CELL) / 2;
+                    e.preventDefault(); // 스크롤 방지
+                    drawBB();
+                    break;
+                }
+            }
+        }
+
+        // 드래그 중
+        function handleBBMove(e) {
+            if(bbDraggingIdx === -1) return;
+            e.preventDefault(); // 화면 스크롤 방지
+            let pos = getMousePosBB(e);
+            let p = bbTray[bbDraggingIdx];
+            
+            p.x = pos.x - (p.shape[0].length * BB_CELL) / 2;
+            p.y = pos.y - (p.shape.length * BB_CELL) / 2;
+            drawBB();
+        }
+
+        // 드래그 종료 (블록 내려놓기)
+        function handleBBUp(e) {
+            if(bbDraggingIdx === -1) return;
+            let p = bbTray[bbDraggingIdx];
+            p.isDragging = false;
+            
+            // 보드판의 몇 번째 행(Row)/열(Col)에 떨어졌는지 계산
+            let boardCol = Math.round(p.x / BB_CELL);
+            let boardRow = Math.round(p.y / BB_CELL);
+            
+            // 배치가 가능한지 확인
+            if(canPlaceBB(p.shape, boardRow, boardCol)) {
+                placeBB(p.shape, p.color, boardRow, boardCol); // 배치!
+                p.used = true;
+                bbScore += p.shape.flat().filter(v=>v).length * 10; // 블록 1칸당 10점
+                
+                clearLinesBB(); // 줄이 꽉 찼는지 확인 후 삭제
+                
+                document.getElementById('bb-score').innerText = bbScore;
+                
+                // 블록 3개를 다 썼다면 새로 생성, 아니라면 게임오버 체크
+                if(bbTray.every(t => t.used)) {
+                    fillTray();
+                } else {
+                    checkBBLose();
+                }
+            } else {
+                // 배치가 불가능하면 원래 대기열 자리로 튕겨 돌아감
+                p.x = p.origX;
+                p.y = p.origY;
+            }
+            
+            bbDraggingIdx = -1;
+            drawBB();
+        }
+
+        function canPlaceBB(shape, startRow, startCol) {
+            for(let r=0; r<shape.length; r++) {
+                for(let c=0; c<shape[0].length; c++) {
+                    if(shape[r][c]) {
+                        let br = startRow + r;
+                        let bc = startCol + c;
+                        // 보드판 바깥이거나 이미 블록이 있는 자리면 불가
+                        if(br < 0 || br >= BB_ROWS || bc < 0 || bc >= BB_COLS || bbBoard[br][bc] !== 0) {
+                            return false;
+                        }
+                    }
+                }
+            }
+            return true;
+        }
+
+        function placeBB(shape, color, startRow, startCol) {
+            for(let r=0; r<shape.length; r++) {
+                for(let c=0; c<shape[0].length; c++) {
+                    if(shape[r][c]) {
+                        bbBoard[startRow + r][startCol + c] = color;
+                    }
+                }
+            }
+        }
+
+        function clearLinesBB() {
+            let rowsToClear = [];
+            let colsToClear = [];
+            
+            // 지울 가로줄 찾기
+            for(let r=0; r<BB_ROWS; r++) {
+                if(bbBoard[r].every(cell => cell !== 0)) rowsToClear.push(r);
+            }
+            // 지울 세로줄 찾기
+            for(let c=0; c<BB_COLS; c++) {
+                let colFull = true;
+                for(let r=0; r<BB_ROWS; r++) {
+                    if(bbBoard[r][c] === 0) { colFull = false; break; }
+                }
+                if(colFull) colsToClear.push(c);
+            }
+            
+            // 삭제 및 점수 반영
+            rowsToClear.forEach(r => bbBoard[r] = Array(BB_COLS).fill(0));
+            colsToClear.forEach(c => {
+                for(let r=0; r<BB_ROWS; r++) bbBoard[r][c] = 0;
+            });
+            
+            let linesCleared = rowsToClear.length + colsToClear.length;
+            if(linesCleared > 0) {
+                bbScore += linesCleared * 100; // 1줄당 100점 보너스
+            }
+        }
+
+        function checkBBLose() {
+            let canPlaceAny = false;
+            for(let i=0; i<bbTray.length; i++) {
+                let p = bbTray[i];
+                if(p.used) continue;
+                for(let r=0; r<BB_ROWS; r++) {
+                    for(let c=0; c<BB_COLS; c++) {
+                        if(canPlaceBB(p.shape, r, c)) {
+                            canPlaceAny = true;
+                            break;
+                        }
+                    }
+                    if(canPlaceAny) break;
+                }
+                if(canPlaceAny) break;
+            }
+            
+            // 어떤 블록도 놓을 수 없다면 게임 오버
+            if(!canPlaceAny) {
+                isBbGameOver = true;
+                document.getElementById('bb-overlay').classList.remove('hidden');
+                document.getElementById('bb-message').innerHTML = `GAME OVER<br><span class="text-xl text-white font-normal mt-2 block">최종 점수: ${bbScore}</span>`;
+                document.getElementById('bb-start-btn').innerText = "다시 도전하기";
+            }
+        }
+
+        // 블록 블래스트 이벤트 리스너 등록
+        bbCanvas.addEventListener('mousedown', handleBBDown);
+        bbCanvas.addEventListener('mousemove', handleBBMove);
+        window.addEventListener('mouseup', handleBBUp); // 캔버스 밖에서 손을 떼도 처리되도록 window에 등록
+        
+        bbCanvas.addEventListener('touchstart', handleBBDown, {passive: false});
+        bbCanvas.addEventListener('touchmove', handleBBMove, {passive: false});
+        window.addEventListener('touchend', handleBBUp);
+
+        document.getElementById('bb-start-btn').addEventListener('click', initBB);
+
+        // 초기 화면 그리기
+        drawBB();
+        
+        // 테마 변경 시 블록 블래스트 캔버스도 다시 그려주기
+        themeToggleBtn.addEventListener('click', function() {
+            setTimeout(() => {
+                if(typeof drawBB === 'function') drawBB();
+            }, 10);
+        });
+    </script>
+</body>
+</html>
